@@ -1,0 +1,79 @@
+Classes (7): ['BENIGN', 'BruteForce', 'DDoS', 'DoS', 'OtherAttack', 'PortScan', 'WebAttack']
+
+=== LogisticRegression ===
+             BENIGN  BruteForce  DDoS  DoS  OtherAttack  PortScan  WebAttack
+BENIGN         3286         299   170   75          816       168        173
+BruteForce        0          24     0    0            0         0          0
+DDoS              0           6   299    0            0         0          0
+DoS              11          31    23  388            6         0          2
+OtherAttack       6           0     0    0           12         1          0
+PortScan          0           1     0    0           10       204          1
+WebAttack         0           1     0    0            0         2         21
+
+              precision    recall  f1-score   support
+
+      BENIGN     0.9949    0.6589    0.7928      4987
+  BruteForce     0.0663    1.0000    0.1244        24
+        DDoS     0.6077    0.9803    0.7503       305
+         DoS     0.8380    0.8416    0.8398       461
+ OtherAttack     0.0142    0.6316    0.0278        19
+    PortScan     0.5440    0.9444    0.6904       216
+   WebAttack     0.1066    0.8750    0.1900        24
+
+    accuracy                         0.7015      6036
+   macro avg     0.4531    0.8474    0.4879      6036
+weighted avg     0.9369    0.7015    0.7831      6036
+
+------------------------------------------------------------
+
+=== RandomForest ===
+             BENIGN  BruteForce  DDoS  DoS  OtherAttack  PortScan  WebAttack
+BENIGN         4972           0     0    1            1         2         11
+BruteForce        1          23     0    0            0         0          0
+DDoS              0           0   305    0            0         0          0
+DoS               8           0     0  453            0         0          0
+OtherAttack       2           0     0    0           17         0          0
+PortScan          0           0     0    0            0       216          0
+WebAttack         1           0     0    0            0         0         23
+
+              precision    recall  f1-score   support
+
+      BENIGN     0.9976    0.9970    0.9973      4987
+  BruteForce     1.0000    0.9583    0.9787        24
+        DDoS     1.0000    1.0000    1.0000       305
+         DoS     0.9978    0.9826    0.9902       461
+ OtherAttack     0.9444    0.8947    0.9189        19
+    PortScan     0.9908    1.0000    0.9954       216
+   WebAttack     0.6765    0.9583    0.7931        24
+
+    accuracy                         0.9955      6036
+   macro avg     0.9439    0.9701    0.9534      6036
+weighted avg     0.9961    0.9955    0.9957      6036
+
+------------------------------------------------------------
+
+=== XGBoost ===
+             BENIGN  BruteForce  DDoS  DoS  OtherAttack  PortScan  WebAttack
+BENIGN         4975           0     0    3            0         2          7
+BruteForce        1          23     0    0            0         0          0
+DDoS              0           0   305    0            0         0          0
+DoS               5           0     0  456            0         0          0
+OtherAttack       1           0     0    0           18         0          0
+PortScan          0           0     0    0            0       216          0
+WebAttack         3           0     0    0            0         0         21
+
+              precision    recall  f1-score   support
+
+      BENIGN     0.9980    0.9976    0.9978      4987
+  BruteForce     1.0000    0.9583    0.9787        24
+        DDoS     1.0000    1.0000    1.0000       305
+         DoS     0.9935    0.9892    0.9913       461
+ OtherAttack     1.0000    0.9474    0.9730        19
+    PortScan     0.9908    1.0000    0.9954       216
+   WebAttack     0.7500    0.8750    0.8077        24
+
+    accuracy                         0.9964      6036
+   macro avg     0.9618    0.9668    0.9634      6036
+weighted avg     0.9965    0.9964    0.9964      6036
+
+------------------------------------------------------------
