@@ -14,3 +14,12 @@ data/raw/
 data/sample/
 data/raw/*.csv
 data/sample/*.csv
+
+src/06_figures.py
+reports/figures/
+reports/predictions.npz
+test_*.txt
+structure.txt
+*.ipynb
+.ipynb_checkpoints/
+.venv/
