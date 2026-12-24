@@ -1,25 +1,26 @@
-﻿# IDS Multi-Classes sur CIC-IDS2017
+# IDS multi-classes sur CIC-IDS2017
 
-Projet académique de détection d'intrusions réseau (IDS) multi-classes basé sur le jeu de données **CIC-IDS2017**.
+Module ML pour la sécurité des réseaux, Université de Béjaïa.
+Binôme : TADJINE Said, ALITOUCHE Abdeslam.
 
-## Structure du projet
-- data/raw/ : 8 fichiers CSV bruts de CIC-IDS2017 (ignorés par Git via .gitignore).
-- data/sample/sample_cicids.csv : échantillon stratifié nettoyé de 30 179 flux (random_state=42).
-- src/01_eda.py : exploration initiale (dimensions, NaN, inf, doublons, distribution des classes).
-- src/02_sample.py : nettoyage global, affichage des classes et création de l'échantillon stratifié.
-- src/03_train_eval.py : regroupement en 7 familles, séparation Train/Test (80/20) avant prétraitement, sélection de variables, validation croisée stratifiée et évaluation de LogisticRegression, RandomForest et XGBoost.
-- src/04_export_results.py : export des métriques, matrices de confusion et variables importantes dans reports/.
-- reports/ : tableaux de métriques, matrices de confusion et rapport.
-- slides/ : support de soutenance.
+## Données
+Télécharger les 8 CSV « MachineLearningCVE » de CIC-IDS2017 dans `data/raw/`.
+Source : https://www.unb.ca/cic/datasets/ids-2017.html
 
-## Exécution (Windows / PowerShell)
-Les paquets Python sont installés dans E:\py_packages :
-1. cd "E:\ids-cicids2017"
-2. python src\01_eda.py
-3. python src\02_sample.py
-4. python src\03_train_eval.py
-5. python src\04_export_results.py
+## Exécution
+    pip install -r requirements.txt
+    python src/01_eda.py
+    python src/02_sample.py
+    python src/03_train_eval.py
+    python src/04_export_results.py
+    python src/05_evaluation.py
 
-## Points méthodologiques clés
-- Prévention de la fuite de données : la séparation Train/Test (stratify=y) est effectuée avant StandardScaler et SelectFromModel.
-- Évaluation adaptée au déséquilibre : suivi du F1-macro, du rappel, de la précision, du taux de faux positifs sur BENIGN (FPR) et du temps d'inférence.
+## Scripts
+- 01 : exploration
+- 02 : nettoyage et échantillon
+- 03, 04 : première évaluation et export
+- 05 : résultats du rapport (PR-AUC, validation sans fuite, test sans port)
+
+## Sources
+- Sharafaldin et al., ICISSP 2018 (CIC-IDS2017)
+- scikit-learn, XGBoost, pandas, NumPy

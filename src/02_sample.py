@@ -1,7 +1,6 @@
 ﻿import sys
 from pathlib import Path
 
-sys.path.insert(0, "E:/py_packages")
 
 import numpy as np
 import pandas as pd
@@ -46,6 +45,8 @@ for label, grp in df.groupby("Label"):
 
 sample_df = pd.concat(parts, ignore_index=True).sample(frac=1.0, random_state=42)
 out_path = Path("data/sample/sample_cicids.csv")
+out_path.parent.mkdir(parents=True, exist_ok=True)
+out_path.parent.mkdir(parents=True, exist_ok=True)
 sample_df.to_csv(out_path, index=False)
 
 print(f"\nÉchantillon sauvegardé dans {out_path} : {len(sample_df)} lignes")

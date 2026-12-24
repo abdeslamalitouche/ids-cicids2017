@@ -1,14 +1,13 @@
 ﻿import sys
 from pathlib import Path
 
-sys.path.insert(0, "E:/py_packages")
 
 import numpy as np
 import pandas as pd
 
 csv_files = list(Path("data/raw").glob("*.csv"))
 if not csv_files:
-    raise FileNotFoundError("Aucun fichier .csv trouvé dans data/raw/. Placez-le dans E:\\ids-cicids2017\\data\\raw\\")
+    raise FileNotFoundError("Aucun fichier .csv trouvé dans data/raw/.")
 
 csv_path = csv_files[0]
 print(f"Fichier analysé : {csv_path.name}\n")
